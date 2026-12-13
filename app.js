@@ -23,6 +23,7 @@ const withdrawalRoutes = require("./app/v1/routes/withdrawal");
 const notificationRoutes = require("./app/v1/routes/notification");
 const transactionRoutes = require("./app/v1/routes/transaction");
 const uploadRoutes = require("./app/v1/routes/uploadRoutes");
+const goldRoutes = require("./app/v1/routes/gold");
 
 // Middlewares
 const notFound = require('./middlewares/not-found');
@@ -78,6 +79,7 @@ app.use('/uploads', express.static('uploads'));
 app.use('/api/v1/transaction/', transactionRoutes);
 app.use('/api/v1/notification/', notificationRoutes);
 app.use("/api/v1/upload", uploadRoutes);
+app.use("/api/v1/gold/", goldRoutes);
 
 // Error handling
 app.use(notFound);
