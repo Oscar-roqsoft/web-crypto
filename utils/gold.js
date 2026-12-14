@@ -13,6 +13,8 @@ const normalizeGoldStatus = (status) => {
   switch (status) {
     case "approved":
       return "approved";
+    case "Approved":
+      return "approved";
     case "completed":
       return "completed";
     case "cancelled":
