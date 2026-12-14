@@ -1,6 +1,7 @@
 const Transaction = require("../models/transaction");
 const Balance = require("../models/balance");
 const Withdrawal = require("../models/withdrawal");
+const GoldOrder = require("../models/goldOrder");   // 👈 NEW
 
 const {
   sendBadRequestResponse,
@@ -36,6 +37,8 @@ const getUserTransactions = async (req, res) => {
     const withdrawals = await Withdrawal
       .find({ userId })
       .lean();
+      
+      const goldOrders = await GoldOrder.find({ userId }).lean();
 
     /* =========================
        FORMAT DEPOSITS
@@ -130,6 +133,25 @@ const getUserTransactions = async (req, res) => {
 
     }));
 
+      /* =========================
+       FORMAT GOLD ORDERS  👈 NEW
+    ========================= */
+    const formattedGoldOrders = goldOrders.map(g => ({
+      _id: g._id,
+      type: "gold",
+      coin: "XAU",                    // gold symbol (feels native next to BTC/ETH)
+      amount: g.grams,                // grams purchased
+      network: "Gold",                // label
+      grams: g.grams,
+      pricePerGram: g.pricePerGram,
+      amountUSD: g.totalUSD,          // USD spent
+      trackingId: g.trackingId || null,
+      reference: g.trackingId || null, // reuse `reference` field so UIs can display it
+      status: normalizeGoldStatus(g.status),
+      rawStatus: g.status,            // keep original enum for debugging
+      createdAt: g.createdAt
+    }));
+
     /* =========================
        MERGE + SORT
     ========================= */
@@ -138,7 +160,7 @@ const getUserTransactions = async (req, res) => {
       
       ...formattedWithdrawals,
       ...formattedDeposits,
-
+      ...formattedGoldOrders,
       // ...formattedBalances
 
     ].sort(
