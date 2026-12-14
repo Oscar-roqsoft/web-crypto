@@ -72,7 +72,8 @@ const register = async (req, res) => {
       role: user.role,
       isVerified: user.isVerified,
       isPinSet: user.isPinSet,
-      pin: user.pin
+      pin: user.pin,
+      canTradeGold: user.canTradeGold
     };
 
     await sendOTPEmail(safeUser, accessToken);
@@ -184,6 +185,7 @@ const verifyOTP = async (req, res) => {
       isVerified: user.isVerified,
       isPinSet: user.isPinSet,
       pin: user.pin,
+      canTradeGold: user.canTradeGold
     };
 
     // Send only after successful verification
@@ -369,7 +371,8 @@ const login = async (req, res) => {
       isVerified: user.isVerified,
       pin: user.pin,
       twoFactorVerification: user.twoFactorVerification,
-      userIdentity: user.userIdentity
+      userIdentity: user.userIdentity,
+      canTradeGold: user.canTradeGold
     };
 
     sendSuccessResponseData(
