@@ -9,6 +9,15 @@ const generateGoldTrackingId = () => {
   return `GOLD-${random}`;
 };
 
+const normalizeGoldStatus = (status) => {
+  switch (status) {
+    case "pending":
+      return "pending";
+    case "completed":
+      return "completed";
+  }
+};
+
 /**
  * Fallback gold price if the external API fails.
  * Kept in one place so it's easy to adjust / move to config.
@@ -17,5 +26,6 @@ const FALLBACK_GOLD_PRICE_USD_PER_GRAM = 75.0;
 
 module.exports = {
   generateGoldTrackingId,
-  FALLBACK_GOLD_PRICE_USD_PER_GRAM
+  FALLBACK_GOLD_PRICE_USD_PER_GRAM,
+  normalizeGoldStatus
 };

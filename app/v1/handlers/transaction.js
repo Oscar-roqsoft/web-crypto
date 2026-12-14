@@ -2,7 +2,7 @@ const Transaction = require("../models/transaction");
 const Balance = require("../models/balance");
 const Withdrawal = require("../models/withdrawal");
 const GoldOrder = require("../models/goldOrder");   // 👈 NEW
-
+const { normalizeGoldStatus } = require("../../../utils/gold");
 const {
   sendBadRequestResponse,
   sendSuccessResponseData,
@@ -147,7 +147,7 @@ const getUserTransactions = async (req, res) => {
       amountUSD: g.totalUSD,          // USD spent
       trackingId: g.trackingId || null,
       reference: g.trackingId || null, // reuse `reference` field so UIs can display it
-      status: normalizeGoldStatus(g.status),
+      status: normalizeGoldStatus(g.status) || "pending",
       rawStatus: g.status,            // keep original enum for debugging
       createdAt: g.createdAt
     }));
