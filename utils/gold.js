@@ -11,10 +11,16 @@ const generateGoldTrackingId = () => {
 
 const normalizeGoldStatus = (status) => {
   switch (status) {
-    case "pending":
-      return "pending";
+    case "approved":
+      return "approved";
     case "completed":
       return "completed";
+    case "cancelled":
+      return "cancelled";
+    case "rejected":
+      return "rejected";
+    default:
+      return "pending";
   }
 };
 
