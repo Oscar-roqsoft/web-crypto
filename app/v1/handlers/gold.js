@@ -49,6 +49,11 @@ const getGoldPrice = async (req, res) => {
   }
 };
 
+const ensureGoldAccess = async (userId) => {
+    const user = await User.findById(userId).select("canTradeGold");
+    return !!user?.canTradeGold;
+  };
+
 /* =========================================================
    CREATE GOLD ORDER  (user buys gold)
    POST /api/gold/order
@@ -59,6 +64,9 @@ const createGoldOrder = async (req, res) => {
     const userId = req.user.userId;
     if (!userId)
       return sendUnauthenticatedErrorResponse(res, "User not authenticated");
+    const allowed = await ensureGoldAccess(userId);
+    if (!allowed)
+  return sendBadRequestResponse(res, "Gold trading is not enabled for your account");
 
     const { grams, pricePerGram, totalUSD } = req.body;
 

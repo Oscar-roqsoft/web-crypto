@@ -5,7 +5,7 @@ const router = express.Router();
 
 const {
     updateProfile,
-    updateUserPassword,getUsersWithBalances,rejectKYC,approveKYC
+    updateUserPassword,getUsersWithBalances,rejectKYC,approveKYC,toggleGoldAccess,bulkToggleGoldAccess
 } = require('../handlers/user');
 
 router.route('/update').patch(verifyToken,updateProfile)
@@ -24,5 +24,8 @@ router.patch(
     adminAuth,
     rejectKYC
   );
+
+  router.patch("/admin/gold-access/:userId", verifyToken, adminAuth, toggleGoldAccess);
+router.patch("/admin/gold-access/bulk", verifyToken, adminAuth, bulkToggleGoldAccess);
   
 module.exports = router

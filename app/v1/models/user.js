@@ -80,6 +80,12 @@ const UserSchema = new mongoose.Schema({
       enum: ["not_started", "pending", "verified", "rejected"],
       default: "not_started",
     },
+
+    canTradeGold: {
+      type: Boolean,
+      default: false,
+      index: true
+    },
   
     submittedAt: Date,
   

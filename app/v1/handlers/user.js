@@ -324,6 +324,68 @@ const getUsersWithBalances = async (req, res) => {
   }
 }
 
+/* =========================================================
+   ADMIN — TOGGLE GOLD TRADING ACCESS FOR A USER
+   PATCH /api/user/admin/gold-access/:userId
+   body: { enabled: true | false }
+========================================================= */
+const toggleGoldAccess = async (req, res) => {
+  try {
+    const { userId } = req.params;
+    const { enabled } = req.body;
+
+    if (typeof enabled !== "boolean")
+      return sendBadRequestResponse(res, "`enabled` must be true or false");
+
+    const user = await User.findByIdAndUpdate(
+      userId,
+      { canTradeGold: enabled },
+      { new: true }
+    ).select("name email canTradeGold");
+
+    if (!user) return sendNotFoundErrorResponse(res, "User not found");
+
+    return sendSuccessResponseData(
+      res,
+      `Gold trading ${enabled ? "enabled" : "disabled"} for ${user.name}`,
+      { user }
+    );
+  } catch (err) {
+    console.error("Toggle gold access error:", err);
+    return sendBadRequestResponse(res, err.message);
+  }
+};
+
+/* =========================================================
+   ADMIN — BULK TOGGLE (optional convenience)
+   PATCH /api/user/admin/gold-access/bulk
+   body: { userIds: [], enabled: true|false }
+========================================================= */
+const bulkToggleGoldAccess = async (req, res) => {
+  try {
+    const { userIds, enabled } = req.body;
+
+    if (!Array.isArray(userIds) || userIds.length === 0)
+      return sendBadRequestResponse(res, "userIds array required");
+
+    if (typeof enabled !== "boolean")
+      return sendBadRequestResponse(res, "`enabled` must be true or false");
+
+    await User.updateMany(
+      { _id: { $in: userIds } },
+      { canTradeGold: enabled }
+    );
+
+    return sendSuccessResponseData(
+      res,
+      `Gold trading ${enabled ? "enabled" : "disabled"} for ${userIds.length} users`
+    );
+  } catch (err) {
+    console.error("Bulk toggle gold access error:", err);
+    return sendBadRequestResponse(res, err.message);
+  }
+};
+
 
 
 
@@ -334,4 +396,6 @@ module.exports = {
   updateUserPassword,
   approveKYC,
   rejectKYC,
+  toggleGoldAccess,
+  bulkToggleGoldAccess,
 };
