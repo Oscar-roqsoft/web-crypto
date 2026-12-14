@@ -81,17 +81,19 @@ const UserSchema = new mongoose.Schema({
       default: "not_started",
     },
 
-    canTradeGold: {
-      type: Boolean,
-      default: false,
-      index: true
-    },
+   
   
     submittedAt: Date,
   
     reviewedAt: Date,
   
     rejectionReason: String,
+  },
+
+  canTradeGold: {
+    type: Boolean,
+    default: false,
+    index: true
   },
 
   twoFactorVerification:{
